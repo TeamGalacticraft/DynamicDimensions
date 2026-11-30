@@ -60,6 +60,5 @@ jobs:
         if: ${{ github.repository == 'TeamGalacticraft/DynamicDimensions' && success() }}
         run: ./gradlew publish -x test
         env:
-          NEXUS_REPOSITORY_URL: ${{ secrets.NEXUS_RELEASE_URL }}
-          NEXUS_USER: ${{ secrets.NEXUS_USER }}
-          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
