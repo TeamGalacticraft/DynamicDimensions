@@ -33,7 +33,7 @@ val modLicense = project.property("mod.license").toString()
 val minecraft = project.property("minecraft.version").toString()
 
 plugins {
-    id("org.ajoberstar.grgit") version ("5.3.0")
+    id("org.ajoberstar.grgit") version ("5.3.3")
     id("fabric-loom") version("1.10-SNAPSHOT") apply(false)
     id("dev.galacticraft.mojarn") version("0.6.1+19") apply(false)
     id("net.neoforged.moddev") version("2.0.80") apply(false)
@@ -158,7 +158,7 @@ subprojects {
 
     extensions.configure<PublishingExtension> {
         publications {
-            register("mavenJava", MavenPublication::class) {
+            register<MavenPublication>("gpr") {
                 artifactId = extensions.getByType<BasePluginExtension>().archivesName.get()
                 version = rootProject.version.toString()
 
@@ -195,12 +195,10 @@ subprojects {
         }
 
         repositories {
-            if (System.getenv().containsKey("NEXUS_REPOSITORY_URL")) {
-                maven(System.getenv("NEXUS_REPOSITORY_URL")!!) {
-                    credentials {
-                        username = System.getenv("NEXUS_USER")
-                        password = System.getenv("NEXUS_PASSWORD")
-                    }
+            maven("https://maven.pkg.github.com/teamgalacticraft/dynamicdimensions") {
+                credentials {
+                    username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
+                    password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")
                 }
             }
         }
